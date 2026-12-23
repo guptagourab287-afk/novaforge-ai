@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NovaForge AI Studio</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1020;color:#f4f6ff;font-family:Arial,sans-serif}
+header{padding:20px;background:#121a30;border-bottom:1px solid #293451}
+header h1{margin:0;color:#8da8ff}
+header p{color:#aab4ce;margin-bottom:0}
+nav{display:flex;gap:8px;overflow:auto;padding:12px;background:#10182b}
+nav button,.btn{background:#263657;color:white;border:0;border-radius:9px;padding:11px 14px;cursor:pointer}
+main{max-width:950px;margin:auto;padding:18px}
+.card{background:#151f36;padding:18px;border:1px solid #293b60;border-radius:14px;margin-bottom:16px}
+h2{color:#9eb5ff;margin-top:0}
+textarea,input{width:100%;padding:13px;border:1px solid #405174;border-radius:9px;background:#0c1426;color:white;margin:8px 0 14px;font-size:15px}
+textarea{min-height:130px;resize:vertical}
+button.primary{background:#526fff;color:white;border:0;padding:12px 18px;border-radius:9px;font-weight:bold;cursor:pointer}
+button:hover{opacity:.85}
+.tool{display:none}
+.tool.active{display:block}
+.small{font-size:13px;color:#aab4ce;line-height:1.5}
+a{color:#a9bdff}
+#output{white-space:pre-wrap;line-height:1.6}
+footer{text-align:center;color:#8995ae;padding:25px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>✦ NovaForge AI</h1>
+<p>All-in-One AI Creative Studio</p>
+</header>
+
+<nav>
+<button onclick="show('home')">Home</button>
+<button onclick="show('chat')">AI Chat</button>
+<button onclick="show('script')">Script Writer</button>
+<button onclick="show('search')">Internet Search</button>
+<button onclick="show('voice')">Text to Speech</button>
+<button onclick="show('media')">Music & SFX</button>
+<button onclick="show('video')">AI Video</button>
+<button onclick="show('motion')">Motion Graphics</button>
+<button onclick="show('three')">3D Studio</button>
+<button onclick="show('subtitle')">Subtitles</button>
+</nav>
+
+<main>
+
+<section id="home" class="tool active">
+<div class="card">
+<h2>Welcome to NovaForge AI</h2>
+<p>Your creative workspace for documentaries, videos and storytelling.</p>
+<p>Explore the tools below to start creating.</p>
+</div>
+<div class="card">
+<h2>Available Tools</h2>
+<p>✦ AI Chat</p>
+<p>✦ Documentary Script Writer</p>
+<p>✦ Internet Search</p>
+<p>✦ Text to Speech</p>
+<p>✦ Music and Sound Effects</p>
+<p>✦ AI Video Generator</p>
+<p>✦ Motion Graphics and 3D Studio</p>
+<p>✦ Subtitle Generator</p>
+</div>
+</section>
+
+<section id="chat" class="tool">
+<div class="card">
+<h2>AI Chat</h2>
+<textarea id="chatinput" placeholder="Ask anything..."></textarea>
+<button class="primary" onclick="chatDemo()">Send Message</button>
+<p id="chatresult" class="small"></p>
+</div>
+</section>
+
+<section id="script" class="tool">
+<div class="card">
+<h2>Documentary Script Writer</h2>
+<input id="topic" placeholder="Enter documentary topic">
+<select id="language">
+<option>English</option>
+<option>Hindi</option>
+</select>
+<button class="primary" onclick="scriptDemo()">Prepare Script Outline</button>
+<div id="scriptresult"></div>
+</div>
+</section>
+
+<section id="search" class="tool">
+<div class="card">
+<h2>Internet Search</h2>
+<input id="query" placeholder="Search topics, history, wildlife...">
+<button class="primary" onclick="searchWeb()">Search Google</button>
+<p class="small">Search the internet using Google.</p>
+</div>
+</section>
+
+<section id="voice" class="tool">
+<div class="card">
+<h2>Text to Speech</h2>
+<textarea id="voiceText" placeholder="Enter text for voiceover..."></textarea>
+<select id="voiceSelect"></select>
+<button class="primary" onclick="speakText()">Play Voice</button>
+<button class="btn" onclick="stopVoice()">Stop</button>
+<p class="small">Uses the speech voices available in your browser. MP3 export is not included.</p>
+</div>
+</section>
+
+<section id="media" class="tool">
+<div class="card">
+<h2>Music & Sound Effects</h2>
+<p>Find sound effects and background music for your documentary.</p>
+<p><a href="https://pixabay.com/sound-effects/" target="_blank">Explore Pixabay Sound Effects</a></p>
+<p><a href="https://mixkit.co/free-stock-music/" target="_blank">Explore Mixkit Music</a></p>
+<p><a href="https://www.youtube.com/audiolibrary" target="_blank">YouTube Audio Library</a></p>
+</div>
+</section>
+
+<section id="video" class="tool">
+<div class="card">
+<h2>AI Video Generator</h2>
+<p>Explore external video creation tools.</p>
+<p><a href="https://runwayml.com/" target="_blank">Runway</a></p>
+<p><a href="https://pika.art/" target="_blank">Pika</a></p>
+<p class="small">These are external services. Their free limits and paid features may vary.</p>
+</div>
+</section>
+
+<section id="motion" class="tool">
+<div class="card">
+<h2>Motion Graphics Studio</h2>
+<p>Explore motion graphics creation.</p>
+<p><a href="https://www.canva.com/" target="_blank">Canva</a></p>
+<p><a href="https://www.blender.org/" target="_blank">Blender</a></p>
+</div>
+</section>
+
+<section id="three" class="tool">
+<div class="card">
+<h2>3D Animation Studio</h2>
+<p>Explore 3D modelling and animation.</p>
+<p><a href="https://www.blender.org/" target="_blank">Open Blender Website</a></p>
+<p><a href="https://threejs.org/" target="_blank">Explore Three.js</a></p>
+</div>
+</section>
+
+<section id="subtitle" class="tool">
+<div class="card">
+<h2>Subtitle Generator</h2>
+<textarea id="subtext" placeholder="Paste your transcript here..."></textarea>
+<button class="primary" onclick="makeSubtitle()">Create SRT Subtitles</button>
+<textarea id="subresult" placeholder="Subtitle output will appear here..."></textarea>
+</div>
+</section>
+
+</main>
+
+<footer>NovaForge AI · Creative Studio</footer>
+
+<script>
+function show(id){
+document.querySelectorAll('.tool').forEach(x=>x.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+window.scrollTo(0,0);
+}
+
+function chatDemo(){
+let q=document.getElementById('chatinput').value;
+document.getElementById('chatresult').innerText=
+q ? "AI Chat interface is ready. Connect an AI model API to get real AI answers." : "Please enter a message.";
+}
+
+function scriptDemo(){
+let t=document.getElementById('topic').value;
+let l=document.getElementById('language').value;
+document.getElementById('scriptresult').innerHTML=
+"<p><b>Topic:</b> "+t.replace(/[<>&"]/g,"")+"</p><p><b>Language:</b> "+l+"</p><p>Script writing interface is ready. Connect an AI model to generate a complete documentary script.</p>";
+}
+
+function searchWeb(){
+let q=document.getElementById('query').value.trim();
+if(q) window.open("https://www.google.com/search?q="+encodeURIComponent(q),"_blank");
+}
+
+function loadVoices(){
+let list=speechSynthesis.getVoices();
+let s=document.getElementById('voiceSelect');
+s.innerHTML="";
+list.forEach((v,i)=>{
+let o=document.createElement('option');
+o.value=i;o.textContent=v.name+" ("+v.lang+")";
+s.appendChild(o);
+});
+}
+function speakText(){
+let text=document.getElementById('voiceText').value;
+if(!text)return alert("Enter text first");
+let u=new SpeechSynthesisUtterance(text);
+let voices=speechSynthesis.getVoices();
+u
